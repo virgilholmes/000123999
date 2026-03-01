@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>000123999.xyz</title>
+    <style>
+      :root {
+        --ink: #111827;
+        --paper: #f8fafc;
+        --card: #ffffff;
+        --stroke: #d1d5db;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Avenir Next", "SF Pro Text", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          linear-gradient(165deg, #ffffff 0%, #f4f7fb 100%);
+      }
+
+      .board {
+        width: 100%;
+        min-height: 100vh;
+        border: 1px solid var(--stroke);
+        border-radius: 0;
+        background: var(--paper);
+        padding: 12px;
+      }
+
+      .top-row {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 26px;
+        align-items: center;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+        letter-spacing: 0;
+        line-height: 1.1;
+        font-weight: 700;
+      }
+
+      .search {
+        width: 100%;
+        max-width: none;
+        border: 1px solid var(--stroke);
+        border-radius: 0;
+        padding: 8px 10px;
+        font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+        outline: none;
+        color: var(--ink);
+        background: #ffffff;
+      }
+
+      .search::placeholder {
+        color: #6b7280;
+        opacity: 1;
+      }
+
+      .search:focus {
+        border-color: #94a3b8;
+        box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.2);
+      }
+
+      section {
+        margin-top: 12px;
+      }
+
+      h2 {
+        margin: 0 0 10px;
+        font-size: clamp(1rem, 1.8vw, 1.2rem);
+        line-height: 1.2;
+        font-weight: 600;
+        color: #374151;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+
+      .section-head h2 {
+        margin: 0;
+      }
+
+      .scroll-hint {
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: #64748b;
+        white-space: nowrap;
+        animation: hintPulse 1.6s ease-in-out infinite;
+      }
+
+      @keyframes hintPulse {
+        0%,
+        100% {
+          opacity: 0.55;
+          transform: translateX(0);
+        }
+        50% {
+          opacity: 1;
+          transform: translateX(4px);
+        }
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(160px, 1fr));
+        gap: 12px;
+      }
+
+      .entertainment-grid {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 6px;
+        scroll-snap-type: x mandatory;
+      }
+
+      .entertainment-viewport {
+        position: relative;
+      }
+
+      .entertainment-viewport::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 68px;
+        height: 100%;
+        pointer-events: none;
+        background: linear-gradient(to right, rgba(248, 250, 252, 0), rgba(248, 250, 252, 0.96));
+      }
+
+      .entertainment-grid .tile {
+        flex: 0 0 calc((100% - 48px) / 4);
+        min-width: 190px;
+        scroll-snap-align: start;
+      }
+
+      .tile {
+        min-height: 96px;
+        border: 1px solid var(--stroke);
+        border-radius: 18px;
+        background: var(--card);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-size: clamp(1.2rem, 1.9vw, 1.7rem);
+        line-height: 1.12;
+        font-weight: 600;
+        text-decoration: none;
+        color: inherit;
+        padding: 8px;
+        transition: transform 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+      }
+
+      .brand-tile {
+        flex-direction: column;
+        gap: 0;
+        background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+        border-color: #cbd5e1;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 8px rgba(15, 23, 42, 0.06);
+      }
+
+      .brand-logo {
+        width: 88%;
+        max-width: 220px;
+        height: 74px;
+        object-fit: contain;
+      }
+
+      .brand-logo.netflix-logo {
+        width: 96%;
+        max-width: 300px;
+        height: 104px;
+      }
+
+      .brand-name {
+        display: none;
+      }
+
+      .text-channel {
+        font-size: 2rem;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+        color: #1e293b;
+      }
+
+      .text-channel.small {
+        font-size: 1.25rem;
+        line-height: 1.2;
+      }
+
+      .tile:hover {
+        transform: translateY(-1px);
+        background: #fbfdff;
+        box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+      }
+
+      .plus {
+        font-size: clamp(2rem, 4vw, 2.8rem);
+        font-weight: 500;
+      }
+
+      .entertainment .tile {
+        min-height: 152px;
+      }
+
+      .custom-grid {
+        max-width: 240px;
+        grid-template-columns: 1fr;
+      }
+
+      @media (max-width: 840px) {
+        .board {
+          padding: 8px;
+        }
+
+        .top-row {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+
+        .grid {
+          grid-template-columns: repeat(2, minmax(150px, 1fr));
+        }
+
+        .entertainment-grid .tile {
+          flex-basis: calc((100% - 12px) / 2);
+        }
+
+        .scroll-hint {
+          font-size: 0.78rem;
+        }
+
+        section {
+          margin-top: 16px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .entertainment-grid .tile {
+          flex-basis: 85%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="board">
+      <div class="top-row">
+        <h1>000123999.xyz</h1>
+        <input class="search" type="search" placeholder="search..." aria-label="Search" />
+      </div>
+
+      <section>
+        <h2>Custom Site</h2>
+        <div class="grid custom-grid">
+          <a class="tile plus" href="#" aria-label="Add custom site">+</a>
+        </div>
+      </section>
+
+      <section class="entertainment">
+        <div class="section-head">
+          <h2>Entertainment</h2>
+          <span class="scroll-hint" aria-hidden="true">Scroll for more -&gt;</span>
+        </div>
+        <div class="entertainment-viewport">
+          <div class="grid entertainment-grid">
+            <a class="tile brand-tile" href="https://www.netflix.com" target="_blank" rel="noreferrer noopener" aria-label="Netflix">
+              <img class="brand-logo netflix-logo" src="logos//Entertainment/Netflix-Logo.png" alt="Netflix logo" loading="lazy" />
+              <span class="brand-name">Netflix</span>
+            </a>
+            <a class="tile brand-tile" href="https://www.primevideo.com" target="_blank" rel="noreferrer noopener" aria-label="Amazon Prime Video">
+              <img class="brand-logo" src="logos/Entertainment/Amazon-Prime-Video-Emblem.png" alt="Amazon Prime Video logo" loading="lazy" />
+              <span class="brand-name">Amazon Prime</span>
+            </a>
+            <a class="tile brand-tile" href="https://www.hulu.com" target="_blank" rel="noreferrer noopener" aria-label="Hulu">
+              <img class="brand-logo" src="logos/Entertainment/Hulu-logo.png" alt="Hulu logo" loading="lazy" />
+              <span class="brand-name">Hulu</span>
+            </a>
+            <a class="tile brand-tile" href="https://www.peacocktv.com" target="_blank" rel="noreferrer noopener" aria-label="Peacock">
+              <img class="brand-logo" src="logos/Entertainment/NBCUniversal_Peacock_Logo.svg.png" alt="Peacock logo" loading="lazy" />
+              <span class="brand-name">Peacock</span>
+            </a>
+            <a class="tile brand-tile" href="https://www.disneyplus.com" target="_blank" rel="noreferrer noopener" aria-label="Disney Plus">
+              <span class="text-channel">Disney+</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cloud-gaming">
+        <div class="section-head">
+          <h2>Cloud Gaming</h2>
+          <span class="scroll-hint" aria-hidden="true">Scroll for more -&gt;</span>
+        </div>
+        <div class="entertainment-viewport">
+          <div class="grid entertainment-grid">
+            <a class="tile brand-tile" href="https://www.xbox.com/en-US/play" target="_blank" rel="noreferrer noopener" aria-label="Xbox Cloud Gaming">
+              <span class="text-channel small">Xbox Cloud<br />Gaming</span>
+            </a>
+            <a class="tile brand-tile" href="https://www.nvidia.com/en-us/geforce-now/" target="_blank" rel="noreferrer noopener" aria-label="GeForce NOW">
+              <span class="text-channel">GeForce NOW</span>
+            </a>
+            <a class="tile brand-tile" href="https://luna.amazon.com" target="_blank" rel="noreferrer noopener" aria-label="Amazon Luna">
+              <span class="text-channel">Luna</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
